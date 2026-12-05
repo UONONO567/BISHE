@@ -9,6 +9,7 @@ FROM maven:3.9.9-eclipse-temurin-8 AS backend-build
 WORKDIR /app/backend
 COPY backend/pom.xml ./
 COPY backend/src ./src
+COPY sql/ ./src/main/resources/deployment-sql/
 COPY --from=frontend-build /app/frontend/dist ./src/main/resources/static
 RUN mvn -q -DskipTests package
 
