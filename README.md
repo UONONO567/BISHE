@@ -1,5 +1,9 @@
 # 镜界摄影器材销售网站
 
+### [👉 点击在线预览：https://bishe-production.up.railway.app](https://bishe-production.up.railway.app)
+
+演示账号：买家 `buyer` / `123456`，商户 `merchant` / `123456`，管理员 `admin` / `123456`
+
 基于 Spring Boot + Vue 3 的摄影器材在线销售平台，包含买家、商户、管理员三种角色，覆盖商品浏览、购物车、订单、评价、退货、商户经营和平台管理等完整业务流程。
 
 ## 页面展示
