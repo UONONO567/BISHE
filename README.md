@@ -1,8 +1,12 @@
 # 镜界摄影器材销售网站
 
-### [👉 点击在线预览：https://bishe-production.up.railway.app](https://bishe-production.up.railway.app)
+### [👉 点击预览（免费静态演示版，随时可访问）：https://uonono567.github.io/BISHE/](https://uonono567.github.io/BISHE/)
+
+### [在线预览（完整后端版，含真实数据库）：https://bishe-production.up.railway.app](https://bishe-production.up.railway.app)
 
 演示账号：买家 `buyer` / `123456`，商户 `merchant` / `123456`，管理员 `admin` / `123456`
+
+> 静态演示版把前端打包成纯静态站点，商品、订单、购物车等数据来自本地内置数据集，无需服务器即可完整走通三种角色的操作流程。
 
 基于 Spring Boot + Vue 3 的摄影器材在线销售平台，包含买家、商户、管理员三种角色，覆盖商品浏览、购物车、订单、评价、退货、商户经营和平台管理等完整业务流程。
 
