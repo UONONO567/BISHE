@@ -1,11 +1,14 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '../router'
+import { DEMO, installDemo } from '../demo'
 
 const request = axios.create({
   baseURL: '/',
   timeout: 10000
 })
+
+if (DEMO) installDemo(request)
 
 request.interceptors.request.use(config => {
   const token = localStorage.getItem('token')

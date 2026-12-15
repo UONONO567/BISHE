@@ -55,7 +55,7 @@
 
     <!-- 双栏促销横幅 -->
     <div class="promo-banners">
-      <div class="promo-banner promo-left" @click="goCategory(2)">
+      <div class="promo-banner promo-left" :style="promoLeft" @click="goCategory(2)">
         <div class="promo-text">
           <span class="promo-tag">热门推荐</span>
           <h3>微单相机专区</h3>
@@ -63,7 +63,7 @@
           <span class="promo-link">查看全部 <el-icon><ArrowRight /></el-icon></span>
         </div>
       </div>
-      <div class="promo-banner promo-right" @click="goCategory(3)">
+      <div class="promo-banner promo-right" :style="promoRight" @click="goCategory(3)">
         <div class="promo-text">
           <span class="promo-tag">品质之选</span>
           <h3>专业镜头</h3>
@@ -108,7 +108,7 @@
       </div>
     </div>
     <section class="dalian-scene" aria-label="夏日大连城市插画">
-      <img src="/images/dalian-summer.webp" alt="夏日大连，一方城堡与星海湾跨海大桥" class="dalian-scene-img" />
+      <img :src="base + 'images/dalian-summer.webp'" alt="夏日大连，一方城堡与星海湾跨海大桥" class="dalian-scene-img" />
       <div class="scene-cloud cloud-one"></div>
       <div class="scene-cloud cloud-two"></div>
       <span class="flying-gull gull-one">
@@ -166,7 +166,14 @@ const categoryImages = {
   19: '/uploads/products/136.jpg'
 }
 
-const getCatImage = (id) => categoryImages[id] || ''
+const base = import.meta.env.BASE_URL
+
+const getCatImage = (id) => (categoryImages[id] ? base + categoryImages[id].slice(1) : '')
+
+const promoLayer = 'linear-gradient(95deg, rgba(8,12,22,0.97) 0%, rgba(8,12,22,0.88) 45%, rgba(8,12,22,0.62) 76%, rgba(8,12,22,0.34) 100%)'
+const promoLayer2 = 'linear-gradient(95deg, rgba(4,20,38,0.97) 0%, rgba(6,32,58,0.88) 45%, rgba(6,34,62,0.62) 76%, rgba(6,34,62,0.34) 100%)'
+const promoLeft = { backgroundImage: `${promoLayer}, url('${base}uploads/banner/promo-camera.jpg')` }
+const promoRight = { backgroundImage: `${promoLayer2}, url('${base}uploads/banner/promo-lens.jpg')` }
 
 const loadHome = async () => {
   try {
