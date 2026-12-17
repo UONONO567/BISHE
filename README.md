@@ -63,7 +63,7 @@
 ## 项目结构
 
 ```text
-jingjie-camera-shop/
+BISHE/
 ├── backend/
 │   ├── src/main/java/com/jingjie/
 │   │   ├── common/
@@ -163,6 +163,21 @@ npm run dev
 cd frontend
 npm run build
 ```
+
+### 6. 构建免费静态演示版（GitHub Pages）
+
+静态演示版把前端打包成纯静态站点，接口请求由前端内置的演示数据层接管，数据保存在浏览器 localStorage 中，无需后端与数据库。
+
+```powershell
+cd frontend
+$env:VITE_DEMO='1'
+$env:VITE_BASE='/BISHE/'
+npm run build:demo
+```
+
+产物位于 `frontend/dist-demo/`，将其内容推送到仓库的 `gh-pages` 分支后，即可通过 https://uonono567.github.io/BISHE/ 访问。
+
+如需从本地数据库重新导出演示数据，可在项目根目录执行 `node demo/export-demo-data.cjs`（依赖本机已启动的 MySQL 数据源）。
 
 ## 测试账号
 

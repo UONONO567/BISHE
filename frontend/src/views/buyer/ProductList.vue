@@ -1,23 +1,23 @@
 <template>
   <div class="product-list">
     <div class="filter-bar">
-      <el-select v-model="filters.categoryId" placeholder="全部分类" clearable @change="loadProducts" style="width:150px">
+      <el-select v-model="filters.categoryId" placeholder="全部分类" clearable @change="applyFilter" style="width:150px">
         <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
       </el-select>
-      <el-input v-model="filters.keyword" placeholder="搜索商品" clearable @keyup.enter="loadProducts" style="width:250px">
-        <template #append><el-button @click="loadProducts"><el-icon><Search /></el-icon></el-button></template>
+      <el-input v-model="filters.keyword" placeholder="搜索商品" clearable @keyup.enter="applyFilter" style="width:250px">
+        <template #append><el-button @click="applyFilter"><el-icon><Search /></el-icon></el-button></template>
       </el-input>
-      <el-radio-group v-model="filters.sort" @change="loadProducts">
-        <el-radio-button label="sales">销量优先</el-radio-button>
-        <el-radio-button label="price_asc">价格从低到高</el-radio-button>
-        <el-radio-button label="price_desc">价格从高到低</el-radio-button>
-        <el-radio-button label="newest">最新上架</el-radio-button>
+      <el-radio-group v-model="filters.sort" @change="applyFilter">
+        <el-radio-button value="sales">销量优先</el-radio-button>
+        <el-radio-button value="price_asc">价格从低到高</el-radio-button>
+        <el-radio-button value="price_desc">价格从高到低</el-radio-button>
+        <el-radio-button value="newest">最新上架</el-radio-button>
       </el-radio-group>
     </div>
 
     <div class="product-grid" v-loading="loading">
       <div v-for="p in products" :key="p.id" class="product-card" @click="$router.push('/product/' + p.id)">
-        <div class="product-img"><img :src="p.mainImage" /></div>
+        <div class="product-img"><img :src="p.mainImage" :alt="p.name" loading="lazy" /></div>
         <div class="product-info">
           <h3>{{ p.name }}</h3>
           <p class="brand">{{ p.brand }} | {{ p.model }}</p>
@@ -70,6 +70,11 @@ const loadProducts = async () => {
   } finally { loading.value = false }
 }
 
+const applyFilter = () => {
+  filters.page = 1
+  loadProducts()
+}
+
 onMounted(async () => {
   const cats = await getCategories()
   categories.value = cats.data
@@ -79,8 +84,9 @@ onMounted(async () => {
 })
 
 watch(() => route.query, (q) => {
-  if (q.categoryId) filters.categoryId = Number(q.categoryId)
-  if (q.keyword) filters.keyword = q.keyword
+  filters.categoryId = q.categoryId ? Number(q.categoryId) : null
+  filters.keyword = q.keyword || ''
+  filters.page = 1
   loadProducts()
 })
 </script>

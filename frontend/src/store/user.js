@@ -31,7 +31,7 @@ export const useUserStore = defineStore('user', {
       this.nickname = ''
       this.avatar = ''
       this.role = -1
-      localStorage.clear()
+      ;['token', 'userId', 'username', 'nickname', 'avatar', 'role'].forEach(k => localStorage.removeItem(k))
     }
   }
 })

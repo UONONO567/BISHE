@@ -92,6 +92,24 @@ async function main() {
   fs.writeFileSync(path.join(dataDir, 'announcements.json'), JSON.stringify(announcements))
   fs.writeFileSync(path.join(dataDir, 'brands.json'), JSON.stringify(brands))
 
+  const keep = new Set()
+  const addName = (p) => {
+    if (typeof p === 'string' && p.startsWith('/uploads/products/')) keep.add(p.split('/').pop())
+  }
+  products.forEach((p) => addName(p.mainImage))
+  localHome.recommendProducts.forEach((p) => addName(p.mainImage))
+  localHome.hotProducts.forEach((p) => addName(p.mainImage))
+  for (let i = 1; i <= 19; i++) keep.add(i + '.jpg')
+
+  const productDir = path.join(uploadsOut, 'products')
+  let removed = 0
+  for (const f of fs.readdirSync(productDir)) {
+    if (!keep.has(f)) {
+      fs.unlinkSync(path.join(productDir, f))
+      removed++
+    }
+  }
+
   const sum = (d) => fs.readdirSync(d, { withFileTypes: true }).reduce((s, e) => {
     const f = path.join(d, e.name)
     return s + (e.isDirectory() ? sum(f) : fs.statSync(f).size)
